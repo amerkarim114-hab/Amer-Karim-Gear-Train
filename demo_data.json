@@ -1,0 +1,308 @@
+{
+  "project": "Amer Karim Gear Train",
+  "generated_by": "tools/gen-demo.ts",
+  "generated_at": "2026-12-11T10:58:36.298Z",
+  "source": "src/train.ts (TypeScript)",
+  "cases": [
+    {
+      "name": "Single reduction",
+      "arabic": "تخفيض بمرحلة واحدة",
+      "note": "A 20 tooth pinion driving a 40 tooth wheel halves the speed and doubles the torque.",
+      "stages": [
+        {
+          "driver": 20,
+          "driven": 40,
+          "label": "pinion to wheel"
+        }
+      ],
+      "speedRpm": 1500,
+      "torque": 12,
+      "efficiency": 1,
+      "result": {
+        "stages": [
+          {
+            "driver": 20,
+            "driven": 40,
+            "label": "pinion to wheel",
+            "ratio": 2,
+            "speed": 78.53981633974483,
+            "torque": 24,
+            "power": 1884.9555921538758
+          }
+        ],
+        "ratio": 2,
+        "inputSpeed": 157.07963267948966,
+        "outputSpeed": 78.53981633974483,
+        "inputTorque": 12,
+        "outputTorque": 24,
+        "power": 1884.9555921538758,
+        "trainValue": 0.5,
+        "inputRpm": 1500,
+        "outputRpm": 750
+      },
+      "module": 3,
+      "geometry": [
+        {
+          "driver": 20,
+          "driven": 40,
+          "driverPitchDiameter": 60,
+          "drivenPitchDiameter": 120,
+          "centreDistance": 90,
+          "hunts": false
+        }
+      ],
+      "proportions": {
+        "addendum": 3,
+        "dedendum": 3.75,
+        "depth": 6.75
+      }
+    },
+    {
+      "name": "Two stage compound",
+      "arabic": "صندوق سرعة بمرحلتين",
+      "note": "20:40 then 15:45 gives a ratio of 6. Speeds divide, torques multiply, power is unchanged.",
+      "stages": [
+        {
+          "driver": 20,
+          "driven": 40,
+          "label": "first stage"
+        },
+        {
+          "driver": 15,
+          "driven": 45,
+          "label": "second stage"
+        }
+      ],
+      "speedRpm": 1450,
+      "torque": 18,
+      "efficiency": 0.97,
+      "result": {
+        "stages": [
+          {
+            "driver": 20,
+            "driven": 40,
+            "label": "first stage",
+            "ratio": 2,
+            "speed": 75.92182246175334,
+            "torque": 34.92,
+            "power": 2651.1900403644267
+          },
+          {
+            "driver": 15,
+            "driven": 45,
+            "label": "second stage",
+            "ratio": 3,
+            "speed": 25.307274153917778,
+            "torque": 101.61720000000001,
+            "power": 2571.6543391534938
+          }
+        ],
+        "ratio": 6,
+        "inputSpeed": 151.84364492350667,
+        "outputSpeed": 25.307274153917778,
+        "inputTorque": 18,
+        "outputTorque": 101.61720000000001,
+        "power": 2651.1900403644263,
+        "trainValue": 0.16666666666666666,
+        "inputRpm": 1450,
+        "outputRpm": 241.66666666666666
+      },
+      "module": 3,
+      "geometry": [
+        {
+          "driver": 20,
+          "driven": 40,
+          "driverPitchDiameter": 60,
+          "drivenPitchDiameter": 120,
+          "centreDistance": 90,
+          "hunts": false
+        },
+        {
+          "driver": 15,
+          "driven": 45,
+          "driverPitchDiameter": 45,
+          "drivenPitchDiameter": 135,
+          "centreDistance": 90,
+          "hunts": false
+        }
+      ],
+      "proportions": {
+        "addendum": 3,
+        "dedendum": 3.75,
+        "depth": 6.75
+      }
+    },
+    {
+      "name": "Speed increase",
+      "arabic": "زيادة السرعة",
+      "note": "A 60 tooth wheel driving a 20 tooth pinion triples the speed and cuts the torque to a third.",
+      "stages": [
+        {
+          "driver": 60,
+          "driven": 20,
+          "label": "wheel to pinion"
+        }
+      ],
+      "speedRpm": 300,
+      "torque": 45,
+      "efficiency": 0.98,
+      "result": {
+        "stages": [
+          {
+            "driver": 60,
+            "driven": 20,
+            "label": "wheel to pinion",
+            "ratio": 0.3333333333333333,
+            "speed": 94.2477796076938,
+            "torque": 14.7,
+            "power": 1385.4423602330987
+          }
+        ],
+        "ratio": 0.3333333333333333,
+        "inputSpeed": 31.41592653589793,
+        "outputSpeed": 94.2477796076938,
+        "inputTorque": 45,
+        "outputTorque": 14.7,
+        "power": 1385.4423602330987,
+        "trainValue": 3,
+        "inputRpm": 300,
+        "outputRpm": 900.0000000000001
+      },
+      "module": 3,
+      "geometry": [
+        {
+          "driver": 60,
+          "driven": 20,
+          "driverPitchDiameter": 180,
+          "drivenPitchDiameter": 60,
+          "centreDistance": 120,
+          "hunts": false
+        }
+      ],
+      "proportions": {
+        "addendum": 3,
+        "dedendum": 3.75,
+        "depth": 6.75
+      }
+    },
+    {
+      "name": "Four stage gearbox",
+      "arabic": "صندوق تروس بأربع مراحل",
+      "note": "Four pairs of hunting tooth gears. Every pair is coprime, so wear spreads over the whole wheel instead of repeating.",
+      "stages": [
+        {
+          "driver": 17,
+          "driven": 61,
+          "label": "stage 1"
+        },
+        {
+          "driver": 19,
+          "driven": 57,
+          "label": "stage 2"
+        },
+        {
+          "driver": 23,
+          "driven": 49,
+          "label": "stage 3"
+        },
+        {
+          "driver": 29,
+          "driven": 43,
+          "label": "stage 4"
+        }
+      ],
+      "speedRpm": 1450,
+      "torque": 30,
+      "efficiency": 0.94,
+      "result": {
+        "stages": [
+          {
+            "driver": 17,
+            "driven": 61,
+            "label": "stage 1",
+            "ratio": 3.588235294117647,
+            "speed": 42.31708137212481,
+            "torque": 101.18823529411765,
+            "power": 4281.990786842888
+          },
+          {
+            "driver": 19,
+            "driven": 57,
+            "label": "stage 2",
+            "ratio": 3,
+            "speed": 14.105693790708271,
+            "torque": 285.35082352941174,
+            "power": 4025.071339632315
+          },
+          {
+            "driver": 23,
+            "driven": 49,
+            "label": "stage 3",
+            "ratio": 2.130434782608696,
+            "speed": 6.621039942577351,
+            "torque": 571.446040511509,
+            "power": 3783.5670592543756
+          },
+          {
+            "driver": 29,
+            "driven": 43,
+            "label": "stage 4",
+            "ratio": 1.4827586206896552,
+            "speed": 4.465352519412632,
+            "torque": 796.4775502577652,
+            "power": 3556.553035699113
+          }
+        ],
+        "ratio": 34.00485051591852,
+        "inputSpeed": 151.84364492350667,
+        "outputSpeed": 4.465352519412632,
+        "inputTorque": 30,
+        "outputTorque": 796.4775502577652,
+        "power": 4281.990786842887,
+        "trainValue": 0.029407569356373887,
+        "inputRpm": 1450,
+        "outputRpm": 42.640975566742135
+      },
+      "module": 3,
+      "geometry": [
+        {
+          "driver": 17,
+          "driven": 61,
+          "driverPitchDiameter": 51,
+          "drivenPitchDiameter": 183,
+          "centreDistance": 117,
+          "hunts": true
+        },
+        {
+          "driver": 19,
+          "driven": 57,
+          "driverPitchDiameter": 57,
+          "drivenPitchDiameter": 171,
+          "centreDistance": 114,
+          "hunts": false
+        },
+        {
+          "driver": 23,
+          "driven": 49,
+          "driverPitchDiameter": 69,
+          "drivenPitchDiameter": 147,
+          "centreDistance": 108,
+          "hunts": true
+        },
+        {
+          "driver": 29,
+          "driven": 43,
+          "driverPitchDiameter": 87,
+          "drivenPitchDiameter": 129,
+          "centreDistance": 108,
+          "hunts": true
+        }
+      ],
+      "proportions": {
+        "addendum": 3,
+        "dedendum": 3.75,
+        "depth": 6.75
+      }
+    }
+  ]
+}
