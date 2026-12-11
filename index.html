@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim Gear Train</title>
+<meta name="description" content="Amer Karim Gear Train: gear ratios, output speed and torque through compound trains, pitch geometry, centre distance and the hunting tooth check.">
+<style>
+  :root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8fb;--accent:#0369a1}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{padding:28px 20px 18px;background:linear-gradient(180deg,#fff,#f7f8fb);border-bottom:1px solid var(--line)}
+  .brand b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:6px 0 4px;font-size:34px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0}
+  main{padding:22px 20px 40px}
+  .strip{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+  .card h2{margin:0;font-size:18px}
+  .card .ar{color:var(--muted);font-size:14px;margin:2px 0 10px}
+  .card p.note{margin:0 0 12px;color:#374151;font-size:14px}
+  .stage{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #f3f4f6;flex-wrap:wrap}
+  .gear{border-radius:50%;border:2px solid var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;color:var(--accent)}
+  .gear.driven{border-color:#a16207;color:#a16207}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .metric{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .metric span{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .metric b{font-size:16px;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#075985;font-weight:600}
+  footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:13px}
+  code{background:#eef0f6;border-radius:5px;padding:1px 5px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><b>Amer Karim</b> <span style="color:#9ca3af">/</span> <span style="font-size:14px;color:var(--muted)">engineering tools</span></div>
+  <h1>Gear Train</h1>
+  <p class="sub"><span style="font-size:17px;color:#374151">مجموعة التروس: النسبة والسرعة والعزم</span> · compound train analysis with pitch geometry</p>
+</div></header>
+<main class="wrap">
+  <div class="strip" id="strip"></div>
+  <div id="cases"></div>
+  <footer>Every number comes from <code>src/train.ts</code> through <code>tools/gen-demo.ts</code>.
+    Built by <b>Amer Karim</b> · MIT License ·
+    <a href="https://github.com/amerkarim114-hab/Amer-Karim-Gear-Train">source</a></footer>
+</main>
+<script>
+const n = (v, d = 2) => (typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—");
+
+function stageRow(s, geometry) {
+  const size = g => Math.max(26, Math.min(64, g * 1.1));
+  return `<div class="stage">
+    <span class="gear" style="width:${size(geometry.driverPitchDiameter)}px;height:${size(geometry.driverPitchDiameter)}px">${s.driver}</span>
+    <span>drives</span>
+    <span class="gear driven" style="width:${size(geometry.drivenPitchDiameter)}px;height:${size(geometry.drivenPitchDiameter)}px">${s.driven}</span>
+    <span style="color:#6b7280">${s.label}</span>
+    <span style="margin-left:auto">ratio <b>${n(s.ratio, 3)}</b> · ${n(s.speed, 2)} rad/s · ${n(s.torque, 2)} N·m</span>
+    <span class="tag">${geometry.hunts ? "hunting tooth" : "repeats"}</span>
+  </div>`;
+}
+
+function card(c) {
+  const r = c.result;
+  return `<article class="card">
+    <h2>${c.name}</h2>
+    <p class="ar">${c.arabic}</p>
+    <p class="note">${c.note}</p>
+    ${c.stages.map((s, i) => stageRow(r.stages[i], c.geometry[i])).join("")}
+    <div class="metrics">
+      <div class="metric"><span>input</span><b>${n(c.speedRpm, 0)} rpm</b></div>
+      <div class="metric"><span>output</span><b>${n(r.outputRpm, 1)} rpm</b></div>
+      <div class="metric"><span>overall ratio</span><b>${n(r.ratio, 3)}</b></div>
+      <div class="metric"><span>train value</span><b>${n(r.trainValue, 4)}</b></div>
+      <div class="metric"><span>output torque</span><b>${n(r.outputTorque, 1)} N·m</b></div>
+      <div class="metric"><span>power</span><b>${n(r.power, 0)} W</b></div>
+      <div class="metric"><span>efficiency</span><b>${n(c.efficiency * 100, 0)}%</b></div>
+      <div class="metric"><span>module</span><b>${n(c.module, 0)} mm</b></div>
+    </div>
+  </article>`;
+}
+
+fetch("demo_data.json").then(r => r.json()).then(d => {
+  const cases = d.cases || [];
+  const stages = cases.reduce((a, c) => a + c.stages.length, 0);
+  document.getElementById("strip").innerHTML = [
+    `<span class="chip">trains <b>${cases.length}</b></span>`,
+    `<span class="chip">stages <b>${stages}</b></span>`,
+    `<span class="chip">largest ratio <b>${n(Math.max(...cases.map(c => c.result.ratio)), 2)}</b></span>`,
+  ].join("");
+  document.getElementById("cases").innerHTML = cases.map(card).join("") +
+    `<p class="sub" style="font-size:13px">Generated ${d.generated_at} from ${d.source}.</p>`;
+}).catch(e => {
+  document.getElementById("cases").innerHTML = `<p class="sub">The data file did not load (${e.message}).</p>`;
+});
+</script>
+</body>
+</html>
